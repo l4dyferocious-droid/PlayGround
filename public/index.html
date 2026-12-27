@@ -1,36 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>HIGHWAY//ZERO</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>HIGHWAY//ZERO</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="skyGlitch"></div>
-<div id="hud">
-  <div class="topbar">
-    <div class="brand"><span>HIGHWAY</span><b>//ZERO</b><small>NEW ZEALAND // 2091</small></div>
-    <div class="mission"><small>ACTIVE CONTRACT</small><strong id="missionName">BREAK THE BLOCKADE</strong><div class="progress"><i id="missionProgress"></i></div></div>
-    <div class="status"><div><small>DISTANCE</small><strong id="distance">0.8<span> KM</span></strong></div><div><small>SCRAP</small><strong id="scrap">420</strong></div></div>
+  <canvas id="game"></canvas>
+  <div id="skyGlitch"></div>
+  <div id="hud">
+    <div class="topbar">
+      <div class="brand"><span>HIGHWAY</span><b>//ZERO</b><small>NEW ZEALAND // 2091</small></div>
+      <div class="mission"><small>ACTIVE CONTRACT</small><strong id="missionName">BREAK THE BLOCKADE</strong><div class="progress"><i id="missionProgress"></i></div></div>
+      <div class="status"><div><small>DISTANCE</small><strong id="distance">0.8<span> KM</span></strong></div><div><small>SCRAP</small><strong id="scrap">420</strong></div></div>
+    </div>
+    <div id="objective"><small>WAYPOINT</small><strong id="objectiveText">Reach the outpost</strong></div>
+    <div id="speed"><strong id="speedNum">086</strong><span>KM/H</span><div id="gear">GEAR <b>3</b></div></div>
+    <div id="damage"><small>ARMOR</small><div><i id="armorBar"></i></div></div>
+    <div id="weaponA" class="weapon"><small>ROCKETS</small><strong><i></i><i></i><i></i></strong><kbd>A</kbd></div>
+    <div id="weaponB" class="weapon"><small>RAM</small><strong><i></i><i></i></strong><kbd>B</kbd></div>
+    <div id="steer"><div id="stick"><i></i></div></div>
+    <button id="actionA" class="action"><span>A</span><small>FIRE</small></button>
+    <button id="actionB" class="action"><span>B</span><small>BRAKE</small></button>
+    <button id="mapBtn" aria-label="Map">MAP</button>
+    <button id="garageBtn" aria-label="Garage">GARAGE</button>
+    <div id="interact">HOLD <b>ENTER</b><small>TO INTERACT</small></div>
+    <div id="toast"></div>
   </div>
-  <div id="objective"><small>WAYPOINT</small><strong id="objectiveText">Reach the outpost</strong></div>
-  <div id="speed"><strong id="speedNum">086</strong><span>KM/H</span><div id="gear">GEAR <b>3</b></div></div>
-  <div id="damage"><small>ARMOR</small><div><i id="armorBar"></i></div></div>
-  <div id="weaponA" class="weapon"><small>ROCKETS</small><strong><i></i><i></i><i></i></strong><kbd>A</kbd></div>
-  <div id="weaponB" class="weapon"><small>RAM</small><strong><i></i><i></i></strong><kbd>B</kbd></div>
-  <div id="steer"><div id="stick"><i></i></div></div>
-  <button id="actionA" class="action"><span>A</span><small>FIRE</small></button>
-  <button id="actionB" class="action"><span>B</span><small>BRAKE</small></button>
-  <button id="mapBtn" aria-label="Map">MAP</button>
-  <button id="garageBtn" aria-label="Garage">GARAGE</button>
-  <div id="interact">HOLD <b>ENTER</b><small>TO INTERACT</small></div>
-  <div id="toast"></div>
-</div>
-<div id="start" class="overlay">
-  <div class="startPanel"><div class="eyebrow">NORTH ISLAND // SECTOR 7</div><h1>OUTRUN<br><em>THE END.</em></h1><p>Find the highway. Break the blockade. Reach the coast before the storm.</p><button id="playBtn">START ENGINE <b>→</b></button></div>
-</div>
-<div id="garage" class="modal"><div class="panel"><button class="close">×</button><small>WORKSHOP // BAY 04</small><h2>THE RAVAGER</h2><div class="garageStats"><span>POWER <b id="powerStat">72</b></span><span>ARMOR <b id="armorStat">64</b></span><span>NITRO <b id="nitroStat">48</b></span></div><div class="mods"><button data-upgrade="power">ENGINE <b>+</b></button><button data-upgrade="armor">PLATING <b>+</b></button><button data-upgrade="nitro">NITRO <b>+</b></button></div><div class="swatches"><button data-color="#7b1d18" style="background:#7b1d18"></button><button data-color="#d8d1bd" style="background:#d8d1bd"></button><button data-color="#263c34" style="background:#263c34"></button><button data-color="#15191d" style="background:#15191d"></button></div></div></div>
-<div id="dialogue" class="modal"><div class="panel dialogue"><small>OUTPOST GATE // KAI'S TRUST: <b id="trust">NEUTRAL</b></small><h2>“Fuel, parts, or pass. What’s it gonna be?”</h2><div class="choices"><button data-choice="trade">TRADE 100 SCRAP <small>+ gate clearance</small></button><button data-choice="help">TAKE THE SIDE CONTRACT <small>+ sidekick</small></button><button data-choice="fight">FORCE THE GATE <small>risky / fast</small></button></div></div></div>
-<script src="game.js"></script>
-</body></html>
+
+  <div id="start" class="overlay">
+    <div class="startPanel"><div class="eyebrow">NORTH ISLAND // SECTOR 7</div><h1>OUTRUN<br><em>THE END.</em></h1><p>Find the highway. Break the blockade. Reach the coast before the storm.</p><button id="playBtn">START ENGINE <b>→</b></button></div>
+  </div>
+
+  <div id="garage" class="modal">
+    <div class="panel"><button class="close">×</button><small>WORKSHOP // BAY 04</small><h2 id="garageName">THE RAVAGER</h2>
+      <div class="vehicles" aria-label="Vehicles">
+        <button class="vehicleChoice active" data-vehicle="ravager"><b>RAVAGER</b><small>balanced</small></button>
+        <button class="vehicleChoice" data-vehicle="wraith"><b>WRAITH</b><small>speed</small></button>
+        <button class="vehicleChoice" data-vehicle="brute"><b>BRUTE</b><small>armor</small></button>
+      </div>
+      <div class="garageStats"><span>POWER <b id="powerStat">72</b></span><span>ARMOR <b id="armorStat">64</b></span><span>NITRO <b id="nitroStat">48</b></span></div>
+      <div class="mods"><button data-upgrade="power">ENGINE <b>+</b></button><button data-upgrade="armor">PLATING <b>+</b></button><button data-upgrade="nitro">NITRO <b>+</b></button></div>
+      <div class="swatches"><button data-color="#7b1d18" style="background:#7b1d18"></button><button data-color="#d8d1bd" style="background:#d8d1bd"></button><button data-color="#263c34" style="background:#263c34"></button><button data-color="#15191d" style="background:#15191d"></button></div>
+      <div class="handWeapons"><small>MOUNTED WEAPON</small><button id="mountedWeapon">ROCKET ARRAY</button><small>HAND WEAPON</small><button id="handWeapon">SIDEARM // LV. 1</button></div>
+    </div>
+  </div>
+
+  <div id="dialogue" class="modal"><div class="panel dialogue"><small>OUTPOST GATE // KAI'S TRUST: <b id="trust">NEUTRAL</b></small><h2>“Fuel, parts, or pass. What’s it gonna be?”</h2><div class="choices"><button data-choice="trade">TRADE 100 SCRAP <small>+ gate clearance</small></button><button data-choice="help">TAKE THE SIDE CONTRACT <small>+ sidekick</small></button><button data-choice="fight">FORCE THE GATE <small>risky / fast</small></button></div></div></div>
+
+  <div id="lootPanel" class="modal"><div class="panel loot"><button class="close">×</button><small id="lootLocation">ABANDONED RIG</small><h2 id="lootTitle">SEARCH THE BUILDING</h2><div id="lootItems" class="lootItems"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
